@@ -1,7 +1,7 @@
 #!/bin/bash
 # bitra DroidSpaces kernel build (runs in GitHub Actions)
 set -euxo pipefail
-sudo apt-get install -y -qq device-tree-compiler libelf-dev cpio kmod zstd lz4 || true
+sudo apt-get install -y -qq device-tree-compiler libelf-dev cpio kmod zstd lz4 llvm || true
 clang --version; ld.lld --version
 git clone --depth=1 -b Entropy-1.7 https://github.com/bijoyv9/android_kernel_realme_sm8250 bitra-kernel
 curl -L -o droidspaces.config https://raw.githubusercontent.com/zero0sir/gtneo2-droidspaces-kernel/main/droidspaces.config
