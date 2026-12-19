@@ -18,13 +18,13 @@ for p in /tmp/patches/01.patch /tmp/patches/02.patch; do
   patch -p1 --forward < "$p" || echo "PATCH_FAILED $p"
 done
 export ARCH=arm64 SUBARCH=arm64
-make O=out ARCH=arm64 CC=clang vendor/kona-perf_defconfig
+make O=out ARCH=arm64 CC=clang HOSTCC=gcc HOSTCXX=g++ vendor/kona-perf_defconfig
 ./scripts/kconfig/merge_config.sh -O out -m out/.config arch/arm64/configs/vendor/oplus.config ../droidspaces.config
-make O=out ARCH=arm64 CC=clang olddefconfig
+make O=out ARCH=arm64 CC=clang HOSTCC=gcc HOSTCXX=g++ olddefconfig
 echo "=== KEY CONFIG ==="
 grep -E "CONFIG_(PID_NS|IPC_NS|SYSVIPC|POSIX_MQUEUE|DEVTMPFS|USER_NS|CGROUP_PIDS|BRIDGE_NETFILTER|CGROUP_DEVICE|ANDROID_PARANOID_NETWORK|LOCALVERSION=|ARCH_KONA|OPLUS_SM8250_CHARGER)" out/.config || true
 cp out/.config ../final.config
-make O=out ARCH=arm64 CC=clang LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- CLANG_TRIPLE=aarch64-linux-gnu- -j"$(nproc)" Image.gz dtbs 2>&1 | tee ../build.log
+make O=out ARCH=arm64 CC=clang HOSTCC=gcc HOSTCXX=g++ LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- CLANG_TRIPLE=aarch64-linux-gnu- -j"$(nproc)" Image.gz dtbs 2>&1 | tee ../build.log
 ls -lh out/arch/arm64/boot/
 cd ..
 mkdir -p pkg
